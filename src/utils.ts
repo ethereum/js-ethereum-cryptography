@@ -29,7 +29,8 @@ export function bytesToUtf8(data: Uint8Array): string {
 }
 
 export function hexToBytes(data: string): Uint8Array {
-  const sliced = data.startsWith("0x") ? data.substring(2) : data;
+  const sliced =
+    data.startsWith("0x") || data.startsWith("0X") ? data.substring(2) : data;
   return _hexToBytes(sliced);
 }
 
